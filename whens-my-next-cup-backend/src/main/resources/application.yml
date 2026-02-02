@@ -1,0 +1,32 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: jdbc:h2:file:./data/wmnc;MODE=PostgreSQL;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driverClassName: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+wmnc:
+  defaults:
+    halfLifeHours: 5.0
+    thresholdMg: 80
+    notifyEnabled: false
+  nextBelowThresholdSearchHours: 72
+  caffeine:
+    mgPerGram: 12.0
+    ratioRef: 15.0
+    minExtraction: 0.70
+
