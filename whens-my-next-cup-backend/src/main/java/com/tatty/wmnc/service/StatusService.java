@@ -32,7 +32,7 @@ public class StatusService {
     double current = CaffeineCalculator.levelAt(now, doses, settings.getHalfLifeHours());
     boolean below = current <= settings.getThresholdMg();
 
-    Instant next = null;
+    Instant next = now;
     if (!below) {
       next = findNextBelowThreshold(now, doses, settings.getHalfLifeHours(), settings.getThresholdMg());
     }
